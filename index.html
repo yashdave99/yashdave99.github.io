@@ -75,6 +75,9 @@
   /* Both portraits share one grid cell, so they sit exactly on top of each other. */
   .portrait {
     display: grid;
+    -webkit-touch-callout: none;
+    user-select: none;
+    -webkit-user-select: none;
     /* Fit the viewport height, but never wider than the screen. */
     height: min(74vh, 128vw);
     height: min(74svh, 128vw);
@@ -86,7 +89,10 @@
     height: 100%;
     object-fit: contain;
     user-select: none;
+    -webkit-user-select: none;
     -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+    pointer-events: none; /* clicks land on the container, so the browser never sees an image to save */
   }
   .portrait .dark-img { opacity: 0; }
   :root.dark .portrait .light-img { opacity: 0; }
@@ -136,12 +142,12 @@
   <main>
     <h1>Yash Dave</h1>
     <div class="portrait">
-      <img class="light-img" alt="Portrait of Yash Dave"
+      <img class="light-img" draggable="false" alt="Portrait of Yash Dave"
            src="/assets/portrait-light-800.webp"
            srcset="/assets/portrait-light-800.webp 800w, /assets/portrait-light-1400.webp 1400w"
            sizes="(max-aspect-ratio: 1/2) 90vw, 50vh"
            width="1400" height="2035" fetchpriority="high" decoding="async">
-      <img class="dark-img" alt="" aria-hidden="true"
+      <img class="dark-img" draggable="false" alt="" aria-hidden="true"
            src="/assets/portrait-dark-800.webp"
            srcset="/assets/portrait-dark-800.webp 800w, /assets/portrait-dark-1400.webp 1400w"
            sizes="(max-aspect-ratio: 1/2) 90vw, 50vh"
@@ -165,6 +171,11 @@
         sync();
       });
       sync();
+
+      // No right-click / long-press menu on the portrait.
+      var portrait = document.querySelector('.portrait');
+      portrait.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+      portrait.addEventListener('dragstart', function (e) { e.preventDefault(); });
 
       // iOS Safari can still double-tap-zoom on text and images, so swallow the second tap.
       var lastTap = 0;
