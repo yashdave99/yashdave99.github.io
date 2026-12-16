@@ -35,16 +35,16 @@
     font-display: swap;
   }
 
-  :root { --bg: #fff; --fg: #000; color-scheme: light; }
-  :root.dark { --bg: #000; --fg: #fff; color-scheme: dark; }
+  :root { color-scheme: light; }
+  :root.dark { color-scheme: dark; }
 
   * { box-sizing: border-box; margin: 0; padding: 0; touch-action: manipulation; }
 
   html, body { height: 100%; touch-action: manipulation; }
 
   body {
-    background: var(--bg);
-    color: var(--fg);
+    background: #fff;
+    color: #000;
     font-family: "NHG Display", "Neue Haas Grotesk Display Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-weight: 500;
     -webkit-font-smoothing: antialiased;
@@ -53,18 +53,21 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 4vh 5vw;
     padding: max(4vh, env(safe-area-inset-top)) 5vw max(4vh, env(safe-area-inset-bottom));
     overflow-x: hidden;
   }
+  :root.dark body { background: #000; color: #fff; }
 
   main {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: clamp(0.5rem, 2.5vh, 2rem);
   }
+  main > * + * { margin-top: 2.5vh; margin-top: clamp(0.5rem, 2.5vh, 2rem); }
 
   h1 {
+    font-size: 2.5rem;
     font-size: clamp(1.75rem, 4.5vh, 3.25rem);
     font-weight: 500;
     letter-spacing: -0.01em;
@@ -72,16 +75,27 @@
     white-space: nowrap;
   }
 
-  /* Both portraits share one grid cell, so they sit exactly on top of each other. */
+  /* Both portraits are stacked in the same box, so they sit exactly on top of each other. */
   .portrait {
-    display: grid;
+    position: relative;
     /* Fit the viewport height, but never wider than the screen. */
+    height: 74vh;               /* old browsers */
+    width: 50.9vh;              /* 74vh x (3764/5472) */
+    max-width: 88vw;
     height: min(74vh, 128vw);
     height: min(74svh, 128vw);
-    aspect-ratio: 3764 / 5472;
+  }
+  @supports (aspect-ratio: 1) {
+    .portrait { width: auto; max-width: none; aspect-ratio: 3764 / 5472; }
+  }
+  .portrait picture {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
   }
   .portrait img {
-    grid-area: 1 / 1;
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: contain;
@@ -95,6 +109,8 @@
 
   .toggle {
     position: fixed;
+    top: 1.25rem;
+    right: 1.25rem;
     top: max(1.25rem, env(safe-area-inset-top));
     right: max(1.25rem, env(safe-area-inset-right));
     width: 2.75rem;
@@ -104,7 +120,7 @@
     background: none;
     border: 0;
     border-radius: 50%;
-    color: var(--fg);
+    color: inherit;
     opacity: 0.6;
     cursor: pointer;
     transition: opacity 0.2s ease;
@@ -137,16 +153,21 @@
   <main>
     <h1>Yash Dave</h1>
     <div class="portrait">
-      <img class="light-img" alt="Portrait of Yash Dave"
-           src="/assets/portrait-light-800.webp"
-           srcset="/assets/portrait-light-800.webp 800w, /assets/portrait-light-1400.webp 1400w"
-           sizes="(max-aspect-ratio: 1/2) 90vw, 50vh"
-           width="1400" height="2035" fetchpriority="high" decoding="async">
-      <img class="dark-img" alt="" aria-hidden="true"
-           src="/assets/portrait-dark-800.webp"
-           srcset="/assets/portrait-dark-800.webp 800w, /assets/portrait-dark-1400.webp 1400w"
-           sizes="(max-aspect-ratio: 1/2) 90vw, 50vh"
-           width="1400" height="2035" decoding="async">
+      <!-- Modern browsers get WebP; very old ones fall back to PNG. -->
+      <picture class="light-img">
+        <source type="image/webp"
+                srcset="/assets/portrait-light-800.webp 800w, /assets/portrait-light-1400.webp 1400w"
+                sizes="(max-aspect-ratio: 1/2) 90vw, 50vh">
+        <img alt="Portrait of Yash Dave" src="/assets/portrait-light-1000.png"
+             width="1400" height="2035" fetchpriority="high" decoding="async">
+      </picture>
+      <picture class="dark-img">
+        <source type="image/webp"
+                srcset="/assets/portrait-dark-800.webp 800w, /assets/portrait-dark-1400.webp 1400w"
+                sizes="(max-aspect-ratio: 1/2) 90vw, 50vh">
+        <img alt="" aria-hidden="true" src="/assets/portrait-dark-1000.png"
+             width="1400" height="2035" decoding="async">
+      </picture>
     </div>
   </main>
 
