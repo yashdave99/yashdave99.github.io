@@ -75,7 +75,6 @@
     object-fit: contain;
     user-select: none;
     -webkit-user-drag: none;
-    transition: opacity 0.35s ease;
   }
   .portrait .dark-img { opacity: 0; }
   :root.dark .portrait .light-img { opacity: 0; }
@@ -104,8 +103,6 @@
   .toggle .sun { display: none; }
   :root.dark .toggle .moon { display: none; }
   :root.dark .toggle .sun { display: block; }
-
-  body, .toggle { transition: background-color 0.35s ease, color 0.35s ease, opacity 0.2s ease; }
 
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; }
