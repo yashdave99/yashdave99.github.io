@@ -88,9 +88,10 @@
     user-select: none;
     -webkit-user-drag: none;
   }
-  .portrait .dark-img { opacity: 0; }
-  :root.dark .portrait .light-img { opacity: 0; }
-  :root.dark .portrait .dark-img { opacity: 1; }
+  /* The hidden portrait also ignores clicks, so right-click / long-press always hits the visible one. */
+  .portrait .dark-img { opacity: 0; pointer-events: none; }
+  :root.dark .portrait .light-img { opacity: 0; pointer-events: none; }
+  :root.dark .portrait .dark-img { opacity: 1; pointer-events: auto; }
 
   .toggle {
     position: fixed;
